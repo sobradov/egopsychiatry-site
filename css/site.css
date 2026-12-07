@@ -1,0 +1,116 @@
+/* Static copy of egopsychiatry.com (Squarespace "Bedford" look).
+   Fonts: Montserrat (nav, buttons) and EB Garamond (text) from Google Fonts,
+   free stand-ins for the Squarespace template fonts. */
+:root{
+  --teal:#36b5a8; --teal-dark:#2a978c; --nav:#e3ec4a; --cta:#f2f25e; --red:#cc0f0f;
+  --text:#555; --head:#333; --prefoot:#f3eded; --sans:"Montserrat",Helvetica,Arial,sans-serif;
+  --serif:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:18px/1.6 var(--serif);overflow-x:hidden}
+img{max-width:100%;height:auto}
+a{color:var(--teal)}
+a:hover{color:var(--teal-dark)}
+
+/* header over banner */
+.site-header{position:absolute;top:0;left:0;right:0;z-index:20}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 40px;max-width:1600px;margin:0 auto}
+.logo{margin:0;line-height:0;flex:none}
+.logo img{width:245px;height:auto;display:block}
+.main-nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:4px 26px}
+.main-nav a,.folder-toggle{font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--nav);text-decoration:none;background:none;border:0;padding:10px 0;cursor:pointer}
+.main-nav a:hover,.folder-toggle:hover{color:#fff}
+.main-nav a.current,.folder.current>.folder-toggle{color:#e8e8e8}
+.main-nav a.cta{background:var(--cta);color:#222;border-radius:300px;padding:12px 20px}
+.main-nav a.cta:hover,.main-nav a.cta.current{background:#fff;color:#222}
+.folder{position:relative}
+.subnav{list-style:none;margin:0;padding:10px 0;position:absolute;top:100%;left:-18px;min-width:210px;background:rgba(0,0,0,.82);display:none}
+.subnav a{display:block;padding:8px 18px;letter-spacing:.12em;color:#fff}
+.subnav a:hover,.subnav a.current{color:var(--nav)}
+.folder:hover .subnav,.folder:focus-within .subnav,.folder.open .subnav{display:block}
+.menu-toggle{display:none;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.6);padding:10px 14px;cursor:pointer}
+
+/* banner */
+.banner{position:relative;height:510px;background:#111 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.banner::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.05) 35%)}
+.banner-home{height:820px}
+.banner-text{position:relative;text-align:center;color:#fff;padding:0 24px;margin-top:60px}
+.banner-text p{margin:0 0 28px;font:400 clamp(30px,4.2vw,54px)/1.15 var(--serif);letter-spacing:.02em;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.banner-text a.banner-btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:500 13px/1 var(--sans);letter-spacing:.2em;padding:18px 30px;border-radius:300px;text-shadow:none}
+.banner-text a.banner-btn:hover{background:#a80b0b}
+
+/* content */
+.content-wrap{max-width:1020px;margin:0 auto;padding:70px 30px 80px}
+.has-side .content-wrap{display:grid;grid-template-columns:200px minmax(0,676px);gap:0 60px;justify-content:center}
+.no-side .content-wrap,.home .content-wrap{max-width:736px}
+.home .content{text-align:center}
+.home .content ul{text-align:left;display:inline-block;max-width:100%}
+.side-nav h3{margin:0 0 14px;font:400 24px/1.2 var(--serif);color:var(--teal);letter-spacing:.04em}
+.side-nav ul{list-style:none;margin:0;padding:0}
+.side-nav a{display:block;padding:5px 0;font:500 11px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#999;text-decoration:none}
+.side-nav a:hover,.side-nav a.current{color:#333}
+.content p{margin:0 0 1em}
+.content p.empty{min-height:1em}
+.content h2{font:400 34px/1.2 var(--serif);color:var(--head);margin:0 0 .6em;letter-spacing:.02em}
+.content ul{padding-left:1.2em;margin:0 0 1em}
+.content li p{margin:0 0 .2em}
+.content strong{color:#444}
+.content hr{border:0;border-top:1px solid #ddd;margin:2em 0 1em}
+.btn-wrap{margin:1.6em 0 1em !important}
+.btn{display:inline-block;background:var(--teal);color:#fff !important;font:500 13px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:16px 26px;border-radius:300px}
+a.btn:hover{background:var(--teal-dark)}
+.btn-small{font-size:11px;padding:12px 20px}
+.btn-large{font-size:15px;padding:20px 34px}
+.home .btn-wrap{text-align:center}
+.faqs-link{text-align:right}
+.faqs-link a{text-decoration:none}
+
+/* image cards (Doctor O., Contact) */
+.card{display:flex;align-items:center;gap:36px;margin:2.2em 0}
+.card-right{flex-direction:row-reverse}
+.card img{flex:0 0 auto;width:min(45%,300px);object-fit:contain}
+.card figcaption{flex:1 1 auto;min-width:0}
+.card .card-title p{margin:0 0 .4em;font:500 12px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#888}
+.card .card-sub p{margin:0 0 .4em}
+.map-block{margin:2em 0;height:360px;background:#eee}
+.map-block iframe{width:100%;height:100%;border:0}
+
+/* search */
+.search-block{margin:1.5em 0}
+.site-search input,.search-block input,.search-page-form input{width:100%;max-width:520px;font:16px var(--sans);padding:12px 16px 12px 40px;border:1px solid #aaa;border-radius:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 13px center no-repeat}
+.pre-footer{background:var(--prefoot);padding:22px 30px;display:flex;justify-content:center}
+.pre-footer .site-search{width:100%;max-width:520px}
+#results .hit{margin:0 0 1.4em}
+#results .hit a{font-size:22px}
+#results .hit p{margin:.2em 0 0;font-size:16px}
+
+/* footer */
+.site-footer{background:#000;color:#fff;text-align:center;padding:50px 30px 44px}
+.site-footer p{margin:0 auto 1.4em;max-width:900px}
+.site-footer .addr{font:400 12px/2 var(--serif);letter-spacing:.22em;text-transform:uppercase}
+.site-footer .copy{font:400 14px/1.6 var(--serif);color:#9a9a9a;margin:0 auto}
+.site-footer a{color:#fff}
+.site-footer .copy a{color:#bbb}
+
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+@media (max-width:900px){
+  .header-inner{padding:16px 20px;flex-wrap:wrap}
+  .logo img{width:200px}
+  .menu-toggle{display:block}
+  .main-nav{display:none;width:100%;flex-direction:column;align-items:stretch;background:rgba(0,0,0,.88);padding:12px 20px;gap:0}
+  .main-nav.open{display:flex}
+  .main-nav a,.folder-toggle{padding:12px 0;text-align:left;width:100%;color:#fff;font-size:13px}
+  .main-nav a.cta{margin:10px 0;text-align:center}
+  .subnav{position:static;display:block;background:none;padding:0 0 6px 14px;min-width:0}
+  .subnav a{padding:8px 0;color:#ddd}
+  .banner{height:360px}
+  .banner-home{height:560px}
+  .has-side .content-wrap{display:block}
+  .side-nav{margin-bottom:30px}
+  .content-wrap{padding:44px 20px 60px}
+  .card,.card-right{flex-direction:column;align-items:flex-start;gap:16px}
+  .card img{width:min(100%,320px)}
+}
+@media (max-width:480px){body{font-size:17px}.banner{height:280px}.content h2{font-size:28px}}
